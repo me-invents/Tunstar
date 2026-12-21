@@ -1,0 +1,13 @@
+[Unit]
+Description=Tunstar: restore DNS backup after an unclean shutdown
+DefaultDependencies=no
+After=local-fs.target
+Before=network-pre.target systemd-resolved.service NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/tunstar --restoredns
+
+[Install]
+WantedBy=sysinit.target
+

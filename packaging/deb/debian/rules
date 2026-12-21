@@ -1,0 +1,36 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/pkg-info.mk
+
+%:
+	dh $@ --with dkms
+
+override_dh_auto_configure:
+	dh_auto_configure --sourcedirectory=cli --builddirectory=cli/build -- -DCMAKE_BUILD_TYPE=Release
+
+override_dh_auto_build:
+	dh_auto_build --builddirectory=cli/build
+
+override_dh_auto_test:
+	dh_auto_test --builddirectory=cli/build
+
+override_dh_auto_install:
+	install -Dm755 cli/build/tunstar debian/tunstar/usr/bin/tunstar
+	install -d debian/tunstar/usr/src/tunstar-$(DEB_VERSION_UPSTREAM)
+	cp -a kernel/. debian/tunstar/usr/src/tunstar-$(DEB_VERSION_UPSTREAM)/
+	install -d debian/tunstar/usr/lib/modules-load.d
+	printf '%s\n' tunstar > debian/tunstar/usr/lib/modules-load.d/tunstar.conf
+	install -Dm644 deploy/systemd/tunstar@.service \
+		debian/tunstar/lib/systemd/system/tunstar@.service
+	install -Dm644 deploy/systemd/tunstar-dns-restore.service \
+		debian/tunstar/lib/systemd/system/tunstar-dns-restore.service
+	install -Dm644 deploy/conf-form/tunstar.conf.form \
+		debian/tunstar/usr/share/doc/tunstar/examples/tunstar.conf.form
+	install -dm750 debian/tunstar/etc/tunstar
+
+override_dh_installsystemd:
+	dh_installsystemd --no-enable --no-start
+
+override_dh_dkms:
+	dh_dkms -V $(DEB_VERSION_UPSTREAM) -- deploy/dkms/dkms.conf
+

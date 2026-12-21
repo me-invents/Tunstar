@@ -1,0 +1,22 @@
+# Tunstar configuration form.
+# See the documentation for instructions and examples on how to fill it out.
+
+[~]
+private_key:
+adapter_name:
+address:
+listening_port:
+mtu:
+dns:
+
+create_only:
+
+post_up:
+post_down:
+
+[peer]
+public_key:
+network:
+endpoint:
+keepalive_idle_delay:
+

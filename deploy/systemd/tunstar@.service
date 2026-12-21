@@ -1,0 +1,19 @@
+[Unit]
+Description=Tunstar: virtual network adapter control (%i)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/tunstar/%i.conf
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+ExecStart=/usr/bin/tunstar --open /etc/tunstar/%i.conf
+ExecStop=/usr/bin/tunstar --close /etc/tunstar/%i.conf
+
+ExecReload=/usr/bin/tunstar --close /etc/tunstar/%i.conf
+ExecReload=/usr/bin/tunstar --open /etc/tunstar/%i.conf
+
+[Install]
+WantedBy=multi-user.target
+

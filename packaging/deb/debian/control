@@ -1,0 +1,14 @@
+Source: tunstar
+Section: net
+Priority: optional
+Maintainer: me-invents <me.invents@gmail.com>
+Build-Depends: debhelper-compat (= 13), dh-dkms, cmake (>= 3.16), g++ (>= 4:13), make, pkg-config | pkgconf, libssl-dev
+Standards-Version: 4.6.2
+
+Package: tunstar
+Architecture: amd64 arm64
+Depends: ${shlibs:Depends}, ${misc:Depends}, dkms
+Recommends: linux-headers-amd64 [amd64] | linux-headers-generic [amd64], linux-headers-arm64 [arm64] | linux-headers-generic [arm64]
+Description: Tunstar DKMS kernel module and CLI utility
+ Installs the Tunstar kernel module via DKMS together with the tunstar
+ command-line tool and tunstar systemd units.
