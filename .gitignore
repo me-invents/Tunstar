@@ -1,0 +1,4 @@
+cli/.qtcreator/
+cli/build/
+kernel/build/
+packaging/deb/build/
