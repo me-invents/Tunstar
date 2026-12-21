@@ -12,3 +12,5 @@ and this project adheres to [Semantic Versioning](https://semver.org).
 
 - First working version upon completion of the initial draft phase.
 
+[1.0.0]: https://github.com/me-invents/Tunstar/releases/tag/v.1.0.0
+
